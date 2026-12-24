@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>chat da turma</title>
+    <link rel="stylesheet" href="../css/turmasconversas.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+      <!-- HEADER -->
+  <div class="chat-header">
+    <button class="btn-back" onclick="window.history.back()"><i class="fas fa-arrow-left"></i></button>
+    <a href="landpage.html" style="color: #1e293b; text-decoration: none; margin-left: 10px;" title="Ir para Landing Page">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+    </a>
+    <div class="avatar-group">
+      <i class="fas fa-users"></i>
+    </div>
+    <div class="header-info">
+      <span class="turma-nome">Sala 06 - Turma 12CT</span>
+      <span class="turma-sub">38 membros</span>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="chat-body" id="chatBody">
+
+    <div class="date-divider"><span>Hoje</span></div>
+
+    <!-- Mensagem recebida - Prof. Marta -->
+    <div class="msg-row received">
+      <div class="avatar orange">P</div>
+      <div class="msg-content">
+        <div class="msg-sender">Prof. Marta Silva <span class="badge-prof">🎓 Prof.</span></div>
+        <div class="bubble">Bom dia, turma! Lembrem-se do teste de Matemática na sexta-feira.</div>
+        <div class="msg-time">08:12</div>
+      </div>
+    </div>
+
+    <!-- Mensagem recebida - Beatriz -->
+    <div class="msg-row received">
+      <div class="avatar teal">B</div>
+      <div class="msg-content">
+        <div class="msg-sender">Beatriz Almeida</div>
+        <div class="bubble">Professora, vai cair matriz e determinantes?</div>
+        <div class="msg-time">08:15</div>
+      </div>
+    </div>
+
+    <!-- Mensagem recebida - Prof. Marta -->
+    <div class="msg-row received">
+      <div class="avatar orange">P</div>
+      <div class="msg-content">
+        <div class="msg-sender">Prof. Marta Silva <span class="badge-prof">🎓 Prof.</span></div>
+        <div class="bubble">Sim, Beatriz. Tudo o que vimos nas últimas duas semanas.</div>
+        <div class="msg-time">08:16</div>
+      </div>
+    </div>
+
+    <!-- Mensagem recebida - Carlos -->
+    <div class="msg-row received">
+      <div class="avatar yellow">C</div>
+      <div class="msg-content">
+        <div class="msg-sender">Carlos Pereira</div>
+        <div class="bubble">Alguém pode partilhar os exercícios da aula passada?</div>
+        <div class="msg-time">09:02</div>
+      </div>
+    </div>
+
+    <!-- Mensagem recebida - Diana -->
+    <div class="msg-row received">
+      <div class="avatar orange">D</div>
+      <div class="msg-content">
+        <div class="msg-sender">Diana Rocha</div>
+        <div class="bubble">Eu envio aqui ainda hoje 👍</div>
+        <div class="msg-time">09:05</div>
+      </div>
+    </div>
+
+    <!-- Mensagem recebida - Prof. João -->
+    <div class="msg-row received">
+      <div class="avatar teal">P</div>
+      <div class="msg-content">
+        <div class="msg-sender">Prof. João Costa <span class="badge-prof">🎓 Prof.</span></div>
+        <div class="bubble">Pessoal, a aula de Física de amanhã será no laboratório 2.</div>
+        <div class="msg-time">10:30</div>
+      </div>
+    </div>
+
+    <!-- Mensagem enviada (utilizador atual) -->
+    <div class="msg-row sent">
+      <div class="msg-content">
+        <div class="bubble sent-bubble">Obrigado pelo aviso, professor!</div>
+        <div class="msg-time right">10:32</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- INPUT BAR -->
+  <div class="chat-input-bar">
+    <button class="btn-attach" id="attachBtn"><i class="fas fa-plus"></i></button>
+    <input type="text" id="msgInput" placeholder="Escreve uma mensagem..." />
+    <button class="btn-send" id="btnSend"><i class="fas fa-paper-plane"></i></button>
+  </div>
+
+  <!-- Attachment Menu -->
+  <div class="attachment-menu" id="attachmentMenu">
+    <button class="attachment-option" data-type="camera"><i class="fas fa-camera"></i><span>Câmera</span></button>
+    <button class="attachment-option" data-type="gallery"><i class="fas fa-image"></i><span>Galeria</span></button>
+    <button class="attachment-option" data-type="document"><i class="fas fa-file"></i><span>Documento</span></button>
+  </div>
+
+
+
+    <script src="../js/turmaconversas.js"></script>
+</body>
+
+</html>
+

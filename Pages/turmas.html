@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mensagens - EduConecta</title>
+    <link rel="stylesheet" href="../css/turmas.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-logo" style="display: flex; align-items: center;">
+                    <a href="landpage.html" style="color: #1e293b; text-decoration: none;" title="Ir para Landing Page">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </a>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-button" id="notificationsBtn">
+                        <a href="notificacaoprof.html" class="nav-item active">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">3</span>
+                        </a>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="all-conversations">
+                <div class="section-header">
+                    <h3>Os seus grupos</h3>
+                </div>
+                <div class="conversations-list">
+
+                    <a href="turmaconversas.html?id=3" style="text-decoration:none; color:inherit; display:block;">
+                        <div class="conversation-item" data-user="carlos">
+                            <div class="conversation-avatar">
+                                <div class="grupo"><i class="fas fa-people-group"></i></div>
+                            </div>
+                            <div class="conversation-info">
+                                <div class="conversation-header">
+                                    <h4 class="conversation-name">Sala 06-Turma I12CT</h4>
+                                </div>
+                                <div class="conversation-preview"></div>
+                                <div class="message-status">
+                                    <span class="status-text">20 membros</span>
+                                </div>
+                            </div>
+                            <div class="conversation-actions">
+                                <button class="pin-btn"></button>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="turmaconversas.html?id=2" style="text-decoration:none; color:inherit; display:block;">
+                        <div class="conversation-item" data-user="carlos">
+                            <div class="conversation-avatar">
+                                <div class="grupo"><i class="fas fa-people-group"></i></div>
+                            </div>
+                            <div class="conversation-info">
+                                <div class="conversation-header">
+                                    <h4 class="conversation-name">Sala 01-Turma I10AM</h4>
+                                </div>
+                                <div class="conversation-preview"></div>
+                                <div class="message-status">
+                                    <span class="status-text">30 membros</span>
+                                </div>
+                            </div>
+                            <div class="conversation-actions">
+                                <button class="pin-btn"></button>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="turmaconversas.html?id=1" style="text-decoration:none; color:inherit; display:block;">
+                        <div class="conversation-item" data-user="carlos">
+                            <div class="conversation-avatar">
+                                <div class="grupo"><i class="fas fa-people-group"></i></div>
+                            </div>
+                            <div class="conversation-info">
+                                <div class="conversation-header">
+                                    <h4 class="conversation-name">Sala 03-Turma I12AT</h4>
+                                </div>
+                                <div class="conversation-preview"></div>
+                                <div class="message-status">
+                                    <span class="status-text">35 membros</span>
+                                </div>
+                            </div>
+                            <div class="conversation-actions">
+                                <button class="pin-btn"></button>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="turmaconversas.html?id=4" style="text-decoration:none; color:inherit; display:block;">
+                        <div class="conversation-item" data-user="carlos">
+                            <div class="conversation-avatar">
+                                <div class="grupo"><i class="fas fa-people-group"></i></div>
+                            </div>
+                            <div class="conversation-info">
+                                <div class="conversation-header">
+                                    <h4 class="conversation-name">Sala 02-Turma I10BA</h4>
+                                </div>
+                                <div class="conversation-preview"></div>
+                                <div class="message-status">
+                                    <span class="status-text">34 membros</span>
+                                </div>
+                            </div>
+                            <div class="conversation-actions">
+                                <button class="pin-btn"></button>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="pagina-inicial.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+           <a href="../Pages/conversasprof.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Mensagens</span>
+                <span class="nav-badge">5</span>
+            </a>
+            <a href="../Pages/turmas.html" class="nav-item active">
+                <i class="fas fa-users"></i>
+                <span>Turmas</span>
+            </a>
+            <a href="../Pages/perfilprof.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>
+            <a href="../Pages/lancarnotas.html" class="nav-item">
+                <i class="fas fa-solid fa-pen"></i>
+                <span>Lançar notas</span>
+            </a>
+        </nav>
+    </div>
+    <script src="../js/turmaconversas.js"></script>
+</body>
+
+</html>

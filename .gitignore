@@ -1,0 +1,11 @@
+config/
+database/
+logs/
+uploads/
+*.zip
+*.sql
+import_db.php
+setup_test_accounts.php
+create_test_accounts.php
+test_db.php
+test_pass.php

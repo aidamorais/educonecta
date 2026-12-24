@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Aluno - EduConecta</title>
+    <link rel="stylesheet" href="../css/conversas.css">
+    <link rel="stylesheet" href="../css/perfilaluno.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-logo" style="display: flex; align-items: center;">
+                    <a href="landpage.html" style="color: #1e293b; text-decoration: none;" title="Ir para Landing Page">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="header-actions">
+                    <button class="icon-button" id="notificationsBtn">
+                        <a href="notificacao.html" class="nav-item active">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">3</span>
+                        </a>                     
+                    </button>
+                </div>
+            </div>
+        </header>
+        <div class="tudo">
+            <div class="userdata">
+                <div class="foto" style="position: relative; display: inline-block;">
+                    <img src="../public/images/aluno.jpeg" width="150px" height="150px" style="border-radius: 50%; object-fit: cover;">
+                    <label for="avatar_input" style="position: absolute; bottom: 5px; right: 5px; background: #1e293b; color: white; width: 35px; height: 35px; border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer;" id="avatar_label">
+                        <i class="fas fa-camera"></i>
+                    </label>
+                    <input type="file" id="avatar_input" name="avatar" accept="image/*" style="display: none;">
+                </div>
+                <h2 class="login-title">Bernardo André</h2>
+                <div class="outra">
+                    <i class="fas fa-thin fa-graduation-cap"></i>
+                    <p class="login-subtitle">Aluno 12ªclasse</p>
+                </div>
+            </div>
+            <form id="perfilForm">
+                <div class="input-group">
+                    <label for="name">Nome completo</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" readonly id="name" name="nome" placeholder="Bernardo André" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" readonly id="email" name="email" placeholder="bernardo@gmail.com" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Turma</label>
+                    <div class="input-wrapper">
+                        <input readonly id="turma" placeholder="I12AT">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Classe</label>
+                    <div class="input-wrapper">
+                        <input readonly id="classe" placeholder="12ª classe">
+                    </div>
+                </div>
+                
+                <div class="error-message" id="errorMessage"></div>
+                
+                
+            </form>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="../Pages/pagina-inicial.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+            <a href="conversas.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Mensagens</span>
+            </a>
+            <a href="../Pages/materias.html" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                <span>Materias</span>
+            </a>
+            <a href="../Pages/perfilaluno.html" class="nav-item active">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>
+            <a href="../Pages/minhasnotas.html" class="nav-item">
+                <i class="fas fa-clipboard"></i>
+                <span>Notas</span>
+            </a>
+        </nav>
+    </div>
+    <script src="../js/perfil.js"></script>
+</body>
+</html>

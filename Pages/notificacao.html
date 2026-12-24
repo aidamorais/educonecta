@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Notificações - EduConecta</title>
+    <link rel="stylesheet" href="../css/notificacao.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-logo" style="display: flex; align-items: center;">
+                    <a href="landpage.html" style="color: #1e293b; text-decoration: none;" title="Ir para Landing Page">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </a>
+                </div>
+                <div class="header-actions">
+
+                <button class="icon-button" id="notificationsBtn">
+                        <a href="notificacao.html" class="nav-item active">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">3</span>
+                        </a>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Notifications List -->
+            <div class="notifications-list">
+                <!-- Grupo: Hoje -->
+                <div class="notification-group">
+                    <span class="group-date">Hoje</span>
+
+                    <!-- Notificação 1 -->
+                    <div class="notification-item">
+                        <div class="notification-icon material">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-text">
+                                <strong>Material de Matemática</strong> disponível
+                            </div>
+                            <div class="notification-meta">
+                                <span class="time">Há 3 horas</span>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <!-- Notificação 2 -->
+                    <div class="notification-item">
+                        <div class="notification-icon material">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-text">
+                                <strong>Material de TREI</strong> disponível
+                            </div>
+                            <div class="notification-meta">
+                                <span class="time">Há 5 horas</span>
+                            </div>
+                        </div>
+                        <button class="notification-menu">                  
+                        </button>
+                    </div>
+                    <!-- Notificação 3 -->
+                    <div class="notification-item">
+                        <div class="notification-icon material">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-text">
+                                <strong>Material de Empreendedorismo</strong> disponível
+                            </div>
+                            <div class="notification-meta">
+                                <span class="time">Há 2 horas</span>
+                            </div>
+                        </div>
+                        <button class="notification-menu">
+                        </button>
+                    </div>
+                </div>
+                <!-- Grupo: Ontem -->
+                <div class="notification-group">
+                    <span class="group-date">Ontem</span>
+                    <!-- Notificação 4 -->
+                    <div class="notification-item">
+                        <div class="notification-icon class">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-text">
+                                <strong>Nova tarefa</strong> em Matemática
+                            </div>
+                            <div class="notification-meta">
+                                <span class="time">Ontem, 14:30</span>
+                            </div>
+                        </div>
+                        <button class="notification-menu">
+                        </button>
+                    </div>
+                    <!-- Notificação 5 -->
+                    <div class="notification-item">
+                        <div class="notification-icon grade">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-text">
+                                <strong>Nota disponível</strong> - Trabalho de Física
+                            </div>
+                            <div class="notification-meta">
+                                <span class="time">Ontem, 10:15</span>
+                            </div>
+                        </div>
+                        <button class="notification-menu">
+                        </button>
+                    </div>
+                </div>
+                <!-- Grupo: Esta semana -->
+                <div class="notification-group">
+                    <span class="group-date">Esta semana</span>
+                    <!-- Notificação 6 -->
+                    <div class="notification-item">
+                        <div class="notification-icon event">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-text">
+                                <strong>Reunião de pais</strong> no próximo Sabádo
+                            </div>
+                            <div class="notification-meta">
+                                <span class="time">Há 2 dias</span>
+                            </div>
+                        </div>
+                        <button class="notification-menu">
+                        </button>
+                    </div>
+                    <!-- Notificação 7 -->
+                    <div class="notification-item">
+                        <div class="notification-icon system">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-text">
+                                <strong>Lembrete:</strong> Entrega de trabalhos amanhã
+                            </div>
+                            <div class="notification-meta">
+                                <span class="time">Há 3 dias</span>
+                            </div>
+                        </div>
+                        <button class="notification-menu">
+                        </button>
+                    </div>
+                </div>
+            </div>        
+        </main>
+        <!-- Bottom Navigation (Instagram Style) -->
+        <nav class="bottom-nav">
+            <a href="../Pages/pagina-inicial.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+             <a href="../Pages/conversas.html" class="nav-item active">
+                <i class="fas fa-comments"></i>
+                <span>Mensagens</span>
+            </a> 
+            <a href="../Pages/materias.html" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                <span>Matérias</span>
+            </a>
+             <a href="../Pages/perfilaluno.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>       
+              <a href="../Pages/minhasnotas.html" class="nav-item">
+                 <i class="fas fa-clipboard"></i>
+                <span>Notas</span>
+            </a>
+        </nav>
+    </div>
+    <script src="../js/notificacao.js"></script>
+</body>
+
+</html>

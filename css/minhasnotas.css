@@ -1,0 +1,55 @@
+/* Minhas notas page-specific overrides */
+
+.qwert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Book icons with subject-specific colors */
+.livro-seac { color: var(--primary-500); font-size: 1.3rem; }
+.livro-mat { color: var(--accent-500); font-size: 1.3rem; }
+.livro-ingles { color: var(--warning-500); font-size: 1.3rem; }
+.livro-trei { color: #8b5cf6; font-size: 1.3rem; }
+.livro-tlp { color: var(--danger-500); font-size: 1.3rem; }
+
+.publication-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Grade display: dígitos da nota lado a lado, "Prova 1" numa linha por baixo */
+.publication-header > div:last-child {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.publication-header > div:last-child > i {
+  line-height: 1;
+}
+
+/* O bloco com "Prova 1" ocupa sempre a largura toda, forçando-o
+   para uma nova linha visual, abaixo dos dígitos da nota */
+.publication-header > div:last-child > div {
+  flex-basis: 100%;
+  text-align: center;
+}
+
+.publication-header > div:last-child h5 {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Number icons for grades */
+.fa-sharp {
+  font-size: 1.3rem;
+  color: var(--primary-600);
+  font-weight: 700;
+}

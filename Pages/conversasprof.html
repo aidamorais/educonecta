@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mensagens - EduConecta</title>
+    <link rel="stylesheet" href="../css/conversasprof.css">
+    <link rel="stylesheet" href="../css/conversas.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-logo" style="display: flex; align-items: center;">
+                    <a href="landpage.html" style="color: #1e293b; text-decoration: none;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </a>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-button" id="notificationsBtn">
+                        <a href="notificacao.html" class="nav-item active">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">3</span>
+                        </a>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="all-conversations">
+                <div class="section-header">
+                    <h3>Todas as mensagens</h3>
+                    <span class="conversations-count">5 conversas</span>
+                </div>
+                <div class="conversations-list">
+
+                    <!-- Aida Cafussa -->
+                    <div class="conversation-item unread" style="cursor:pointer;" onclick="window.location.href='mensagensProf.html?user=6'">
+                        <div class="conversation-avatar">
+                            <img src="../public/images/alunoaida.jpeg" alt="Aida">
+                            <span class="online-badge"></span>
+                        </div>
+                        <div class="conversation-info">
+                            <div class="conversation-header">
+                                <h4 class="conversation-name">Aida Cafussa</h4>
+                                <span class="conversation-time">10:50</span>
+                            </div>
+                            <div class="conversation-preview">
+                                <div class="preview-text"><span class="sender-prefix">Você:</span> Ok, tomei nota...</div>
+                                <div class="preview-badge unread">2</div>
+                            </div>
+                            <div class="message-status">
+                                <i class="fas fa-check-double read"></i>
+                                <span class="status-text">Visto</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mário Soares -->
+                    <div class="conversation-item" style="cursor:pointer;" onclick="window.location.href='mensagensProf.html?user=5'">
+                        <div class="conversation-avatar">
+                            <img src="../public/images/alunomario.jpeg" alt="Mário">
+                            <span class="online-badge"></span>
+                        </div>
+                        <div class="conversation-info">
+                            <div class="conversation-header">
+                                <h4 class="conversation-name">Mário Soares</h4>
+                                <span class="conversation-time">19:45</span>
+                            </div>
+                            <div class="conversation-preview">
+                                <div class="preview-text"><i class="fas fa-image" style="color:#3182ce;"></i> Foto: Experimento de Física</div>
+                            </div>
+                            <div class="message-status">
+                                <i class="fas fa-check-double"></i>
+                                <span class="status-text">Entregue</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bernardo André -->
+                    <div class="conversation-item unread" style="cursor:pointer;" onclick="window.location.href='mensagensProf.html?user=4'">
+                        <div class="conversation-avatar">
+                            <img src="../public/images/aluno.jpeg" alt="Bernardo">
+                        </div>
+                        <div class="conversation-info">
+                            <div class="conversation-header">
+                                <h4 class="conversation-name">Bernardo André</h4>
+                                <span class="conversation-time">08:10</span>
+                            </div>
+                            <div class="conversation-preview">
+                                <div class="preview-text"><strong>Nova mensagem:</strong> Entrega da redação...</div>
+                                <div class="preview-badge unread">1</div>
+                            </div>
+                            <div class="message-status">
+                                <i class="fas fa-check-double"></i>
+                                <span class="status-text">Entregue</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alicia Gonçalves -->
+                    <div class="conversation-item" style="cursor:pointer;" onclick="window.location.href='mensagensProf.html?user=7'">
+                        <div class="conversation-avatar">
+                            <img src="../public/images/alunaali.jpeg" alt="Alicia">
+                        </div>
+                        <div class="conversation-info">
+                            <div class="conversation-header">
+                                <h4 class="conversation-name">Alicía Gonçalves</h4>
+                                <span class="conversation-time">Ontem</span>
+                            </div>
+                            <div class="conversation-preview">
+                                <div class="preview-text"><i class="fas fa-file-pdf" style="color:#e53e3e;"></i> Manual de C++ - TLP</div>
+                            </div>
+                            <div class="message-status">
+                                <i class="fas fa-check-double read"></i>
+                                <span class="status-text">Visto</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="../Pages/paginainicialprof.html" class="nav-item"><i class="fas fa-home"></i><span>Início</span></a>
+            <a href="../Pages/conversasprof.html" class="nav-item active">
+                <i class="fas fa-comments"></i><span>Mensagens</span>
+                <span class="nav-badge">5</span>
+            </a>
+            <a href="../Pages/turmas.html" class="nav-item"><i class="fas fa-users"></i><span>Turmas</span></a>
+            <a href="../Pages/perfilprof.html" class="nav-item"><i class="fas fa-user"></i><span>Perfil</span></a>
+            <a href="../Pages/lancarnotas.html" class="nav-item"><i class="fas fa-pen"></i><span>Lançar notas</span></a>
+        </nav>
+    </div>
+    <script src="../js/conversasprof.js"></script>
+</body>
+</html>

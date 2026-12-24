@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mensagens - EduConecta</title>
+    <link rel="stylesheet" href="../css/mensagens.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-logo" style="display: flex; align-items: center;">
+                    <a href="landpage.html" style="color: #1e293b; text-decoration: none;" title="Ir para Landing Page">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </a>
+                </div>
+                <button class="back-button" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="header-profile">
+                    <img src="https://ui-avatars.com/api/?name=Ana+Silva&background=764ba2&color=fff&size=100"
+                        alt="Prof. Ana Silva" class="header-avatar">
+                    <div class="header-info">
+                        <h1 class="header-title">Prof. Ana Silva</h1>
+                        <span class="header-status online">Online</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content - Chat -->
+        <main class="chat-container" id="chatContainer">
+            <!-- Data separator -->
+            <div class="date-separator">
+                <span>Hoje</span>
+            </div>
+            <!-- Mensagem da Professora -->
+            <div class="message-row received">
+                <img src="https://ui-avatars.com/api/?name=Ana+Silva&background=764ba2&color=fff&size=100"
+                    alt="Prof. Ana" class="message-avatar">
+                <div class="message-content">
+                    <div class="message-bubble received">
+                        <p class="message-text">Boa noite, Tens que melhorar as suas notas, neste trimestre</p>
+                        <div class="message-time">20:15</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Mensagem do João (resposta) -->
+            <div class="message-row sent">
+                <div class="message-content">
+                    <div class="message-bubble sent">
+                        <p class="message-text">Sim professora! já comecei, vou me esforçar</p>
+                        <div class="message-time">
+                            20:25
+                            <i class="fas fa-check-double read"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Mensagem da Professora (resposta) -->
+            <div class="message-row received">
+              <img src="https://ui-avatars.com/api/?name=Ana+Silva&background=764ba2&color=fff&size=100"
+                    alt="Prof. Ana" class="message-avatar">
+                <div class="message-content">
+                    <div class="message-bubble received">
+                        <p class="message-text">Óptimo! já começou a estudar?</p>
+                        <div class="message-time">10:25</div>
+                    </div>
+                    <!-- Anexo opcional -->
+                    
+                        <div class="message-row sent">
+                <div class="message-content">
+                    <div class="message-bubble sent">
+                        <p class="message-text">Sim professoa! já comecei</p>
+                        <div class="message-time">
+                            13:25
+                            <i class="fas fa-check-double read"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                        </button>
+                </div>
+            </div>
+            <!-- Indicador de digitação -->
+            <div class="typing-indicator">      
+                </div>
+            </div>
+        </main>
+        <!-- Input Area -->
+        <div class="message-input-container">
+            <button class="attach-btn" id="attachBtn">
+                <i class="fas fa-plus"></i>
+            </button>
+            <div class="input-wrapper">
+                <input type="text" class="message-input" placeholder="Escrever mensagem..." id="messageInput">
+                <button class="emoji-btn">
+                    <i class="far fa-smile"></i>
+                </button>
+            </div>
+            <button class="send-btn" id="sendBtn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+        <!-- Bottom Navigation (Instagram Style) -->
+        <nav class="bottom-nav">
+            <a href="pagina-inicial.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+            <a href="../Pages/conversas.html" class="nav-item active">
+                <i class="fas fa-comments"></i>
+                <span>Mensagens</span>
+            </a>
+            
+            <a href="../Pages/materias.html" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                <span>Materias</span>
+            </a>
+            <a href="../Pages/perfilaluno.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>
+            <a href="../Pages/minhasnotas.html" class="nav-item">
+                <i class="fas fa-clipboard"></i>
+                <span>Notas</span>
+            </a>
+        </nav>
+    </div>
+    <!-- Attachment Menu (hidden by default) -->
+    <div class="attachment-menu" id="attachmentMenu">
+        <button class="attachment-option" data-type="camera">
+            <i class="fas fa-camera"></i>
+            <span>Câmera</span>
+        </button>
+        <button class="attachment-option" data-type="gallery">
+            <i class="fas fa-image"></i>
+            <span>Galeria</span>
+        </button>
+        <button class="attachment-option" data-type="document">
+            <i class="fas fa-file"></i>
+            <span>Documento</span>
+        </button> 
+    </div>
+
+</body>
+<script src="../js/profanasilva.js"></script>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConecta - Login</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <img src="../public/images/logo.jpeg" width="250px"  alt="EduConecta Logo" class="logo">
+            </div>          
+            <h5 class="login-title">Esqueceu a sua senha?</h5>
+            <form id="recoveryForm">
+                <div class="input-group">                 
+                    <label for="numero">Número de funcionário/processo</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-id-badge input-icon"></i>
+                        <input type="text" id="numero" placeholder="Seu número" required>
+                    </div>
+                </div>
+                <div class="input-group">                 
+                    <label for="email">Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="email" placeholder="seu@email.com" required>
+                    </div>
+                </div>
+                <div class="input-group">                 
+                    <label for="new_password">Nova Palavra-passe</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="new_password" placeholder="Nova senha" required>
+                    </div>
+                </div>
+                <div class="error-message" id="errorMessage"></div>
+                <button type="submit" class="login-button" id="recoveryButton">
+                    Alterar Palavra-passe
+                </button>
+            </form>
+            <div class="register-prompt" style="margin-top: 15px;">
+                <a href="index.html">Voltar ao Login</a>
+            </div>
+        </div>
+    </div>  
+    <script src="../js/recuperar.js"></script>
+</body>
+</html>

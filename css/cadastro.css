@@ -1,0 +1,4 @@
+@import url('global.css');
+
+/* Uses login.css styles for the card */
+@import url('login.css');

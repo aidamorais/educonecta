@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mensagens - EduConecta</title>
+    <link rel="stylesheet" href="../css/mensagens.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <button class="back-button" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="header-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=667eea&color=fff&size=100" alt="Avatar" class="header-avatar">
+                    <div class="header-info">
+                        <h1 class="header-title">A carregar...</h1>
+                        <span class="header-status online">Online</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="chat-container" id="chatContainer">
+            <p class="empty-chat" style="text-align:center; padding:2rem; color:#888;">
+                Sem mensagens ainda. Diz olá! 👋
+            </p>
+        </main>
+        <nav class="bottom-nav">
+            <a href="dashboard.html" class="nav-item"><i class="fas fa-home"></i><span>Início</span></a>
+            <a href="../Pages/conversas.html" class="nav-item active"><i class="fas fa-comments"></i><span>Mensagens</span></a>
+            <a href="../Pages/materias.html" class="nav-item"><i class="fas fa-book-open"></i><span>Materias</span></a>
+            <a href="../Pages/perfilaluno.html" class="nav-item"><i class="fas fa-user"></i><span>Perfil</span></a>
+            <a href="../Pages/minhasnotas.html" class="nav-item"><i class="fas fa-clipboard"></i><span>Notas</span></a>
+        </nav>
+    </div>
+    <div class="message-input-container">
+        <button class="attach-btn" id="attachBtn"><i class="fas fa-plus"></i></button>
+        <div class="input-wrapper">
+            <input type="text" class="message-input" placeholder="Escrever mensagem..." id="messageInput">
+            <button class="emoji-btn"><i class="far fa-smile"></i></button>
+        </div>
+        <button class="send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+    </div>
+    <div class="attachment-menu" id="attachmentMenu">
+        <button class="attachment-option" data-type="camera"><i class="fas fa-camera"></i><span>Câmera</span></button>
+        <button class="attachment-option" data-type="gallery"><i class="fas fa-image"></i><span>Galeria</span></button>
+        <button class="attachment-option" data-type="document"><i class="fas fa-file"></i><span>Documento</span></button>
+    </div>
+    <script src="../js/mensagens.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConecta - Login</title>
+    <link rel="stylesheet" href="../css/conversas.css">
+
+    <link rel="stylesheet" href="../css/blocodenotas.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-logo" style="display: flex; align-items: center;">
+                    <a href="landpage.html" style="color: #1e293b; text-decoration: none;" title="Ir para Landing Page">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </a>
+                </div>
+                <div class="header-actions">
+
+                    <a href="notificacao.html" class="nav-item active">
+                        <button class="icon-button" id="notificationsBtn">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                    </a>
+                    
+                </div>
+            </div>
+        </header>
+
+        <div class="conteudo">
+            <div class="header">
+                <h1>Bloco de Notas</h1>
+                <a href="#" class="btn-nova-nota" id="btnNovaNota">+ Nova Nota</a>
+            </div>
+            <div class="notas">
+
+                <div class="notes-container" id="listaNotas">
+                    <div class="note-card" data-fixo="1">
+                        <div class="note-card-header">
+                            <span class="note-title-display">Fórmulas de Matemática</span>
+                            <button class="meu-botao" id="btnApagarNota" title="Apagar nota">
+                                <i class="fas fa-graphite fa-thin fa-trash"></i>
+                            </button>
+                        </div>
+                        <div class="note-card-content"></div>
+                    </div>
+                    <!-- Cartões de notas criadas pelo utilizador entram aqui -->
+                </div>
+
+                <div class="editor-nota">
+                    <input type="text" id="tituloNota" class="input-titulo-nota" placeholder="Título da nota...">
+                    <textarea rows="10" cols="50" placeholder="Conteúdo da nota..." id="conteudoNota"></textarea>
+                    <button type="button" class="btn-guardar-nota" id="btnGuardarNota">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Navigation (Instagram Style) -->
+        <nav class="bottom-nav">
+            <a href="../Pages/pagina-inicial.html" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+            <a href="conversas.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Mensagens</span>
+            </a>
+            <a href="../Pages/materias.html" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                <span>Materias</span>
+            </a>
+            <a href="../Pages/perfilaluno.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>
+            <a href="../Pages/minhasnotas.html" class="nav-item">
+                <i class="fas fa-clipboard"></i>
+                <span>Notas</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="../js/blocodenotas.js"></script>
+</body>
+
+</html>

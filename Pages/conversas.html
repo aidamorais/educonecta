@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mensagens - EduConecta</title>
+    <link rel="stylesheet" href="../css/conversas.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+   <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-actions">
+                    <button class="icon-button" id="notificationsBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main class="main-content">
+            <div class="all-conversations">
+                <div class="section-header">
+                    <h3>Todas as mensagens</h3>
+                    <span class="conversations-count">7 conversas</span>
+                </div>
+                <div class="conversations-list">
+
+                    <!-- Prof. Ana Paulo (id=2) -->
+                    <div class="conversation-item unread" style="cursor:pointer;" onclick="window.location.href='mensagens.html?user=2'">
+                        <div class="conversation-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Ana+Paulo&background=667eea&color=fff&size=100" alt="Prof. Ana">
+                            <span class="online-badge"></span>
+                        </div>
+                        <div class="conversation-info">
+                            <div class="conversation-header">
+                                <h4 class="conversation-name">Prof. Ana Paulo</h4>
+                                <span class="conversation-time">10:25</span>
+                            </div>
+                            <div class="conversation-preview">
+                                <div class="preview-text">
+                                    <span class="sender-prefix">Você:</span>
+                                    Sim, professora! Já comecei a resolver...
+                                </div>
+                                <div class="preview-badge unread">2</div>
+                            </div>
+                            <div class="message-status">
+                                <i class="fas fa-check-double read"></i>
+                                <span class="status-text">Visto</span>
+                            </div>
+                        </div>
+                        <div class="conversation-actions"><button class="pin-btn"></button></div>
+                    </div>
+
+                    <!-- Sala 3 Turma I12AT (grupo) -->
+                    <div class="conversation-item" style="cursor:pointer;" onclick="window.location.href='turmaconversas.html?id=1'">
+                        <div class="conversation-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Turma+I12AT&background=764ba2&color=fff&size=100" alt="Turma">
+                            <span class="online-badge"></span>
+                        </div>
+                        <div class="conversation-info">
+                            <div class="conversation-header">
+                                <h4 class="conversation-name">Sala 3 Turma I12AT</h4>
+                                <span class="conversation-time">09:45</span>
+                            </div>
+                            <div class="conversation-preview">
+                                <div class="preview-text">
+                                    <i class="fa-regular fa-image" style="color:#3182ce;"></i>
+                                    Foto: Experimento de Física
+                                </div>
+                            </div>
+                            <div class="message-status">
+                                <i class="fas fa-check-double"></i>
+                                <span class="status-text">Entregue</span>
+                            </div>
+                        </div>
+                        <div class="conversation-actions"><button class="pin-btn"></button></div>
+                    </div>
+
+                    <!-- Prof. Carina Santos (id=3) -->
+                    <div class="conversation-item unread" style="cursor:pointer;" onclick="window.location.href='mensagens.html?user=3'">
+                        <div class="conversation-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Carina+Santos&background=48bb78&color=fff&size=100" alt="Prof. Carina">
+                        </div>
+                        <div class="conversation-info">
+                            <div class="conversation-header">
+                                <h4 class="conversation-name">Prof. Carina Santos</h4>
+                                <span class="conversation-time">08:30</span>
+                            </div>
+                            <div class="conversation-preview">
+                                <div class="preview-text">
+                                    <strong>Nova mensagem:</strong> Entrega da redação...
+                                </div>
+                                <div class="preview-badge unread">3</div>
+                            </div>
+                            <div class="message-status">
+                                <i class="fas fa-clock"></i>
+                                <span class="status-text">Não lida</span>
+                            </div>
+                        </div>
+                        <div class="conversation-actions"><button class="pin-btn"></button></div>
+                    </div>
+
+                    <!-- Prof. Miguel Matos (id=1) -->
+                    <div class="conversation-item" style="cursor:pointer;" onclick="window.location.href='mensagens.html?user=1'">
+                        <div class="conversation-avatar">
+                            <img src="../public/images/prof.jpeg" alt="Prof. Miguel"
+                                 onerror="this.src='https://ui-avatars.com/api/?name=Miguel+Matos&background=e53e3e&color=fff&size=100'">
+                            <span class="online-badge"></span>
+                        </div>
+                        <div class="conversation-info">
+                            <div class="conversation-header">
+                                <h4 class="conversation-name">Prof. Miguel Matos</h4>
+                                <span class="conversation-time">Ontem</span>
+                            </div>
+                            <div class="conversation-preview">
+                                <div class="preview-text">
+                                    <i class="fa-solid fa-file-pdf" style="color:#e53e3e;"></i>
+                                    Base de dados-TLP
+                                </div>
+                            </div>
+                            <div class="message-status">
+                                <i class="fas fa-check-double"></i>
+                                <span class="status-text">Entregue</span>
+                            </div>
+                        </div>
+                        <div class="conversation-actions"><button class="pin-btn"></button></div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="pagina-inicial.html" class="nav-item"><i class="fas fa-home"></i><span>Início</span></a>
+            <a href="conversas.html" class="nav-item active">
+                <i class="fas fa-comments"></i><span>Mensagens</span>
+                <span class="nav-badge">5</span>
+            </a>
+            <a href="../Pages/materias.html" class="nav-item"><i class="fas fa-book-open"></i><span>Materias</span></a>
+            <a href="../Pages/perfilaluno.html" class="nav-item"><i class="fas fa-user"></i><span>Perfil</span></a>
+            <a href="../Pages/minhasnotas.html" class="nav-item"><i class="fas fa-clipboard"></i><span>Notas</span></a>
+        </nav>
+    </div>
+</body>
+</html>

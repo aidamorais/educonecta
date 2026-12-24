@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Professor - EduConecta</title>
+    <link rel="stylesheet" href="../css/conversas.css">
+    <link rel="stylesheet" href="../css/perfilaluno.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .btn-mensagem {
+            width: 100%;
+            padding: 14px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+        .btn-mensagem:hover { background: #5a6fd6; }
+        .btn-mensagem i { font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-logo" style="display:flex; align-items:center;">
+                    <button onclick="window.history.back()" style="background:none; border:none; cursor:pointer; color:#1e293b;">
+                        <i class="fas fa-arrow-left" style="font-size:1.2rem;"></i>
+                    </button>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-button">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="notifBadge">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="tudo">
+            <div class="userdata">
+                <div class="foto" style="position:relative; display:inline-block;">
+                    <img id="profAvatar"
+                        src="https://ui-avatars.com/api/?name=Professor&background=667eea&color=fff"
+                        width="150px" height="150px"
+                        style="border-radius:50%; object-fit:cover;">
+                </div>
+                <h2 class="login-title" id="profNome">A carregar...</h2>
+                <p class="login-subtitle">Professor</p>
+            </div>
+
+            <div style="padding: 0 1rem;">
+                <div class="input-group">
+                    <label>Nome completo</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" readonly id="fieldNome" placeholder="—">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" readonly id="fieldEmail" placeholder="—">
+                    </div>
+                </div>
+                <div class="input-group">
+                                    <label>Turmas que leciona</label>
+                    <div class="input-wrapper">
+                        <input readonly id="fieldTurmas" placeholder="—">
+                    </div>
+                </div>
+
+                <!-- Botão principal -->
+                <button class="btn-mensagem" id="btnEnviarMensagem">
+                    <i class="fas fa-paper-plane"></i>
+                    Enviar Mensagem
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="../Pages/pagina-inicial.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+            <a href="../Pages/conversas.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Mensagens</span>
+            </a>
+            <a href="../Pages/materias.html" class="nav-item">
+                <i class="fas fa-book-open"></i>
+                <span>Materias</span>
+            </a>
+            <a href="../Pages/perfilaluno.html" class="nav-item active">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>
+            <a href="../Pages/minhasnotas.html" class="nav-item">
+                <i class="fas fa-clipboard"></i>
+                <span>Notas</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const params = new URLSearchParams(window.location.search);
+        const profId = params.get('id');
+
+        if (!profId) {
+            alert('Professor não encontrado.');
+            window.history.back();
+            return;
+        }
+
+        // Auth
+        const authRes = await fetch('../api/auth.php?action=me');
+        if (authRes.status === 401) { window.location.href = 'index.html'; return; }
+
+        // Carregar dados do professor
+        try {
+            const res  = await fetch(`../api/auth.php?action=user&id=${profId}`);
+            const data = await res.json();
+
+            if (data.success) {
+                const u = data.data;
+                const avatarUrl = u.avatar_url ||
+                    `https://ui-avatars.com/api/?name=${encodeURIComponent(u.nome)}&background=667eea&color=fff`;
+
+                document.getElementById('profAvatar').src   = avatarUrl;
+                document.getElementById('profNome').textContent    = u.nome;
+                document.getElementById('fieldNome').value         = u.nome;
+                document.getElementById('fieldEmail').value        = u.email || '—';
+                document.getElementById('fieldTurmas').value       = u.turmas || '—';
+            }
+        } catch (e) {
+            console.error('Erro ao carregar professor', e);
+        }
+
+        // Botão enviar mensagem → vai para mensagens.html com user=profId
+        document.getElementById('btnEnviarMensagem').addEventListener('click', () => {
+            window.location.href = `mensagens.html?user=${profId}`;
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gerir Utilizadores - EduConecta</title>
+    <link rel="stylesheet" href="../css/pagina-inicial.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .gerir-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+        .btn-novo { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; background:linear-gradient(135deg,#4f46e5,#4338ca); color:white; border:none; border-radius:999px; font-size:0.85rem; font-weight:600; cursor:pointer; }
+        .utilizador-card { background:white; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+        .utilizador-avatar { width:42px; height:42px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+        .utilizador-info { flex:1; min-width:0; }
+        .utilizador-info h4 { font-size:0.9rem; font-weight:600; margin:0 0 2px; color:#1e293b; }
+        .utilizador-info span { font-size:0.78rem; color:#64748b; }
+        .role-badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.7rem; font-weight:600; margin-left:6px; }
+        .role-aluno { background:#e0f2fe; color:#0369a1; }
+        .role-professor { background:#dcfce7; color:#15803d; }
+        .role-coordenador { background:#fef9c3; color:#854d0e; }
+        .utilizador-actions { display:flex; gap:8px; }
+        .btn-editar { background:#f1f5f9; border:none; border-radius:8px; padding:6px 10px; cursor:pointer; color:#475569; font-size:0.8rem; }
+        .btn-apagar-u { background:#fef2f2; border:none; border-radius:8px; padding:6px 10px; cursor:pointer; color:#ef4444; font-size:0.8rem; }
+        .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:2000; align-items:center; justify-content:center; }
+        .modal-overlay.show { display:flex; }
+        .modal { background:white; border-radius:16px; padding:24px; width:90%; max-width:380px; }
+        .modal h3 { margin:0 0 16px; font-size:1rem; }
+        .modal input, .modal select { width:100%; padding:10px 12px; border:1.5px solid #e2e8f0; border-radius:8px; font-size:0.9rem; margin-bottom:12px; box-sizing:border-box; }
+        .modal-btns { display:flex; gap:8px; justify-content:flex-end; }
+        .btn-cancelar { padding:8px 16px; background:#f1f5f9; border:none; border-radius:8px; cursor:pointer; font-size:0.85rem; }
+        .btn-guardar { padding:8px 16px; background:linear-gradient(135deg,#4f46e5,#4338ca); color:white; border:none; border-radius:8px; cursor:pointer; font-size:0.85rem; font-weight:600; }
+        .search-input { width:100%; padding:10px 14px; border:1.5px solid #e2e8f0; border-radius:999px; font-size:0.88rem; margin-bottom:14px; box-sizing:border-box; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <a href="paginainicialcoordenador.html" style="color:#1e293b; text-decoration:none;">
+                        <i class="fas fa-arrow-left" style="font-size:1.1rem;"></i>
+                    </a>
+                </div>
+                <div style="font-weight:700; font-size:1rem; color:#1e293b;">Gerir Utilizadores</div>
+                <div style="width:32px;"></div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="gerir-header">
+                <span id="totalCount" style="font-size:0.85rem; color:#64748b;">A carregar...</span>
+                <button class="btn-novo" id="btnNovoUtilizador"><i class="fas fa-plus"></i> Novo</button>
+            </div>
+            <input type="text" class="search-input" id="searchInput" placeholder="Pesquisar utilizador...">
+            <div id="listaUtilizadores"></div>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="paginainicialcoordenador.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+            <a href="gerir-utilizadores.html" class="nav-item active">
+                <i class="fas fa-users-cog"></i>
+                <span>Utilizadores</span>
+            </a>
+            <a href="gerir-turmas.html" class="nav-item">
+                <i class="fas fa-chalkboard"></i>
+                <span>Turmas</span>
+            </a>
+            <a href="perfilprof.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Modal criar/editar utilizador -->
+    <div class="modal-overlay" id="modalUtilizador">
+        <div class="modal">
+            <h3 id="modalTitulo">Novo Utilizador</h3>
+            <input type="hidden" id="editId">
+            <div style="display:flex; flex-direction:column; align-items:center; margin-bottom:12px;">
+                <img id="previewAvatar" src="https://ui-avatars.com/api/?name=Novo&background=4f46e5&color=fff&size=80" style="width:72px; height:72px; border-radius:50%; object-fit:cover; margin-bottom:8px;">
+                <label for="inputAvatar" style="font-size:0.8rem; color:#4f46e5; cursor:pointer; font-weight:500;">
+                    <i class="fas fa-camera"></i> Alterar foto
+                </label>
+                <input type="file" id="inputAvatar" accept="image/*" hidden>
+            </div>
+            <input type="text" id="inputNome" placeholder="Nome completo">
+            <input type="email" id="inputEmail" placeholder="Email">
+            <input type="text" id="inputNumero" placeholder="Número de aluno/professor">
+            <input type="password" id="inputPassword" placeholder="Palavra-passe (min. 6 caracteres)">
+            <select id="inputRole">
+                <option value="aluno">Aluno</option>
+                <option value="professor">Professor</option>
+                <option value="coordenador">Coordenador</option>
+            </select>
+            <div class="modal-btns">
+                <button class="btn-cancelar" id="btnCancelar">Cancelar</button>
+                <button class="btn-guardar" id="btnGuardarUtilizador">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/gerir-utilizadores.js"></script>
+</body>
+</html>
